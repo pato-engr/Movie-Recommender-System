@@ -1,25 +1,26 @@
 
+
 import streamlit as st
 import pickle
 import pandas as pd
 
-#  Load the pre-processed movie data and similarity matrix
+# 💾 Load the pre-processed movie data and similarity matrix
 movies = pickle.load(open('movies.pkl', 'rb'))
 similarity = pickle.load(open('similarity.pkl', 'rb'))
 
-#  Movie recommendation function
+# 🎯 Movie recommendation function
 def recommend(movie_name):
     movie_name = movie_name.strip().lower()
     titles = movies['title'].str.lower().str.strip() 
 
-    #  Check if movie exists
+    # 🔍 Check if movie exists
     if movie_name not in titles.values:
         return []
 
-    #  Get index of the movie
+    # 🔢 Get index of the movie
     idx = titles[titles == movie_name].index[0]
 
-    #  Safety check: out-of-bounds error
+    # 🚫 Safety check: out-of-bounds error
     if idx >= len(similarity):
         return []
 
@@ -40,7 +41,7 @@ st.set_page_config(page_title="Movie Recommender", layout="centered")
 st.title("🎬 Movie Recommender System")
 st.markdown("Type in a movie you like and get similar recommendations!")
 
-#  Movie name input
+# 📥 Movie name input
 movie_name = st.text_input("🔍 Enter a movie title or keyword:")
 
 # 🧠 Recommend button
